@@ -1,0 +1,87 @@
+{
+  "eval_set_id": "whitman_birthday_card_evalset",
+  "name": "Whitman Birthday Card Live EvalSet",
+  "description": "Synthetic end-to-end evaluation cases for `adk eval` and AgentEvaluator.",
+  "eval_cases": [
+    {
+      "eval_id": "clara_may_31_card",
+      "conversation": [
+        {
+          "invocation_id": "inv-clara-1",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Create a birthday card for Clara, born May 31, 1992. She loves hiking, baking sourdough bread, and reading by the sea."
+              }
+            ]
+          },
+          "final_response": {
+            "role": "model",
+            "parts": [
+              {
+                "text": "A Birthday Song for Clara\n\nI celebrate you, Clara, bright child of Gemini and the open air!\nI sing your warm loaves rising, your boots upon the sunlit ridge,\nYour quiet pages turning beside the laughing salt tide.\nOn this May day that gave the world bold songs and chiming bells,\nWalk onward, radiant and curious, beneath the wide blue sky!"
+              }
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "lookup_zodiac_sign_for_date",
+                "args": {"month": 5, "day": 31, "year": 1992}
+              },
+              {
+                "name": "fetch_historical_events_for_date",
+                "args": {"month": 5, "day": 31, "max_items": 5}
+              }
+            ]
+          }
+        }
+      ],
+      "session_input": {
+        "app_name": "birthday_card_agent",
+        "user_id": "eval-user"
+      }
+    },
+    {
+      "eval_id": "matteo_july_20_card",
+      "conversation": [
+        {
+          "invocation_id": "inv-matteo-1",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Please write a birthday card for Matteo, born July 20, 1985. He enjoys woodworking, stargazing, and cycling along quiet country roads."
+              }
+            ]
+          },
+          "final_response": {
+            "role": "model",
+            "parts": [
+              {
+                "text": "O Matteo, Song of the July Moon\n\nI sing of you, Matteo, gentle Cancer of the summer tide,\nOf fragrant cedar shavings curled beneath your patient hands,\nOf spinning wheels along the sunlit, winding country road.\nOn this bright day when humankind first stepped upon the Moon,\nMay every shining star salute your generous, wondering heart!"
+              }
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "lookup_zodiac_sign_for_date",
+                "args": {"month": 7, "day": 20, "year": 1985}
+              },
+              {
+                "name": "fetch_historical_events_for_date",
+                "args": {"month": 7, "day": 20, "max_items": 5}
+              }
+            ]
+          }
+        }
+      ],
+      "session_input": {
+        "app_name": "birthday_card_agent",
+        "user_id": "eval-user"
+      }
+    }
+  ]
+}

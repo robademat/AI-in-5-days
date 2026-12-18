@@ -1,0 +1,9 @@
+# Copy to terraform.tfvars (git-ignored) and fill in your own GCP project values.
+project_id      = "your-gcp-project-id"
+region          = "us-central1"
+service_name    = "whitman-birthday-card-agent"
+container_image = "us-central1-docker.pkg.dev/your-gcp-project-id/whitman-birthday-card-agent/agent:latest"
+
+# Keep false in production unless you intentionally want a public endpoint.
+allow_unauthenticated = false
+enable_cloud_dlp      = true
